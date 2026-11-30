@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('gateway_pagamento_id')->nullable();
             $table->string('referencia')->nullable();
             $table->decimal('valor', 10, 2);
-            $table->string('status')->default('pendente');
+            $table->string('status')->default('pending');
             $table->text('pix_code')->nullable();
             $table->json('gateway_response')->nullable();
 

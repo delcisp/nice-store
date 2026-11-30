@@ -52,7 +52,7 @@
             <div style="position:relative">
                 <span class="tag">🌿 Novidades da estação</span>
                 <h1>Pequenos detalhes para uma vida <em>mais leve</em></h1>
-                <p>Produtos selecionados para deixar sua casa e sua rotina mais bonitas, naturais e acolhedoras.</p>
+                <p>Produtos selecionados para deixar sua vida mais saudável </p>
                 <a class="cta" href="#produtos">Ver produtos
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -60,7 +60,7 @@
                     </svg>
                 </a>
             </div>
-            <div class="hero-art" style="position:relative">🪴</div>
+            <div class="hero-art" style="position:relative">🍎</div>
         </section>
 
         <div class="section-head" id="produtos">

@@ -19,8 +19,8 @@ class Produto extends Model
     ];
 
     protected $casts = [
-        'preco_unitario' => 'decimal:2',
-        'total' => 'decimal:2',
+        'preco_produto' => 'decimal:2',
+        'total_produto' => 'decimal:2',
     ];
 
     public function pedido(): BelongsTo
@@ -28,8 +28,8 @@ class Produto extends Model
         return $this->belongsTo(Pedido::class, 'pedido_id');
     }
     public function catalogoProduto(): BelongsTo
-{
-    return $this->belongsTo(CatalogoProduto::class,'produto_id');
-}
+    {
+        return $this->belongsTo(CatalogoProduto::class, 'produto_id');
+    }
 
 }

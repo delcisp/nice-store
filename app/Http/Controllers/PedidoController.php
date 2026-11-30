@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Log;
 use App\Models\CatalogoProduto;
 use App\Models\Pedido;
 use App\Models\Pagamento;
@@ -10,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Illuminate\Support\Facades\URL;
 
 class PedidoController extends Controller
 {
@@ -17,7 +19,6 @@ class PedidoController extends Controller
         Request $request,
         JuntosSeFazService $gateway
     ) {
-        // 1. Validar os dados recebidos
         $dados = $request->validate([
             'nome_cliente' => ['required', 'string', 'max:255'],
             'email_cliente' => ['required', 'email', 'max:255'],
@@ -37,7 +38,6 @@ class PedidoController extends Controller
             ],
         ]);
 
-        // 2. Consultar produtos ativos no banco
         $ids = collect($dados['itens'])->pluck('produto_id');
 
         $produtos = CatalogoProduto::whereIn('id', $ids)
@@ -51,7 +51,6 @@ class PedidoController extends Controller
             ], 422);
         }
 
-        // 3. Calcular os valores usando os preços do banco
         $subtotal = 0;
         $itensPedido = [];
 
@@ -78,15 +77,10 @@ class PedidoController extends Controller
         $envio = $subtotal >= 150 ? 0 : 14.90;
 
         $total = round($subtotal + $envio, 2);
+        $referencia = 'NS-PEDIDO-' . Str::upper(Str::random(8));
 
-        // 4. Salvar pedido e itens no banco
-        $pedido = DB::transaction(function () use (
-            $dados,
-            $subtotal,
-            $envio,
-            $total,
-            $itensPedido
-        ) {
+
+        [$pedido, $pagamento] = DB::transaction(function () use ($dados, $subtotal, $envio, $total, $itensPedido, $referencia) {
             $pedido = Pedido::create([
                 'nome_cliente' => $dados['nome_cliente'],
                 'email_cliente' => $dados['email_cliente'],
@@ -100,44 +94,68 @@ class PedidoController extends Controller
                 $pedido->produtos()->create($item);
             }
 
-            return $pedido;
+            $pagamento = Pagamento::create([
+                'pedido_id' => $pedido->id,
+                'gateway' => 'juntos_se_faz',
+                'referencia' => $referencia,
+                'valor' => $total,
+                'status' => 'pending',
+            ]);
+
+            return [$pedido, $pagamento];
         });
 
-        // 5. Criar uma referência única para o gateway
-        $referencia = 'NS-PEDIDO-' . $pedido->id . '-' . Str::upper(Str::random(8));
 
-        // 6. Solicitar a cobrança PIX
         try {
             $resposta = $gateway->criarPix([
                 'valor' => $total,
                 'referencia' => $referencia,
             ]);
 
-            // 7. Salvar a resposta do gateway
-            $pagamento = Pagamento::create([
-                'pedido_id' => $pedido->id,
-                'gateway' => 'juntos_se_faz',
+            $pagamento->update([
                 'gateway_pagamento_id' => $resposta['id'],
-                'referencia' => $resposta['reference'],
-                'valor' => $total,
+                'referencia' => $resposta['reference'] ?? $referencia,
                 'status' => $resposta['status'],
                 'pix_code' => $resposta['pix_code'],
                 'gateway_response' => $resposta,
             ]);
 
-            // 8. Retornar o endereço da tela de pagamento
             return response()->json([
                 'message' => 'Pedido criado e PIX gerado com sucesso.',
                 'pedido_id' => $pedido->id,
                 'pagamento_id' => $pagamento->id,
                 'status' => $pagamento->status,
-                'redirect_url' => route('pagamentos.show', $pagamento->id),
+                'redirect_url' => URL::temporarySignedRoute(
+                    'pagamentos.show', now()->addHour(), ['pagamento' => $pagamento->id]),
             ], 201);
 
         } catch (RuntimeException $e) {
-            return response()->json([
-                'message' => 'O pedido foi registrado, mas não foi possível gerar o PIX. Tente novamente.',
+
+            DB::transaction(function () use ($pedido, $pagamento, $e) {
+                $pagamento->update([
+                    'status' => 'failed',
+                    'gateway_response' => [
+                        'error' => $e->getMessage(),
+                    ],
+                ]);
+
+                $pedido->update([
+                    'status' => 'falha_pagamento',
+                ]);
+            });
+
+            Log::error('Falha ao gerar PIX para o pedido', [
                 'pedido_id' => $pedido->id,
+                'pagamento_id' => $pagamento->id,
+                'referencia' => $referencia,
+                'erro' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'message' => 'Não foi possível gerar o PIX. Tente novamente.',
+                'pedido_id' => $pedido->id,
+                'pagamento_id' => $pagamento->id,
+                'status' => 'failed',
             ], 502);
         }
     }

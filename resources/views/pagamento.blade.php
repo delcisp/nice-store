@@ -28,7 +28,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
     const PEDIDO     = {{ Illuminate\Support\Js::from($pedido) }};
-    const STATUS_URL = "{{ route('pagamento.status', $pedido['pagamento']['id']) }}";
+    const STATUS_URL = @json($statusUrl);
     const HOME_URL   = "{{ route('welcome') }}";
 
     @verbatim
@@ -39,12 +39,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 /* O pedido já foi criado: limpa o carrinho salvo no navegador */
 try { localStorage.removeItem('aaMdsStore-cart'); localStorage.removeItem('nicestore-cart'); } catch(e){}
 
-const PAID_STATUS    = ['pago','paga','aprovado','confirmado','paid','approved'];
-const EXPIRED_STATUS = ['expirado','cancelado','recusado','falhou','expired','cancelled','canceled','failed'];
-const kindOf = s => { s = String(s||'').toLowerCase();
-  return PAID_STATUS.includes(s) ? 'paid' : EXPIRED_STATUS.includes(s) ? 'expired' : 'pending'; };
+let state = PEDIDO.pagamento.status === 'approved'
+    ? 'paid'
+    : PEDIDO.pagamento.status === 'declined'
+        ? 'declined'
+        : ['expired', 'cancelled', 'canceled', 'failed'].includes(PEDIDO.pagamento.status)
+            ? 'expired'
+            : 'pending';
 
-let state = kindOf(PEDIDO.pagamento.status);
 const app = $('#app');
 
 const I = {
@@ -54,7 +56,7 @@ const I = {
   clockS:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 };
 
-/* ---------- QR Code a partir do pix_code ---------- */
+
 function qrSvg(text){
   if(typeof qrcode !== 'function') return null;
   try {
@@ -65,7 +67,7 @@ function qrSvg(text){
   } catch(e){ return null; }
 }
 
-/* ---------- Telas ---------- */
+
 const stepper = done => `
   <div class="steps">
     <div class="step done"><i>${I.check}</i><span>Carrinho</span></div><div class="step-line done"></div>
@@ -154,15 +156,12 @@ function render(){
         <div class="totals">
           <div class="row total"><span>Total</span><span>${brl(PEDIDO.total)}</span></div>
         </div>
-        <div class="trust">
-          <span>🔒 Pagamento seguro</span><span>⚡ Confirmação automática</span>
-        </div>
+
       </aside>
     </div>`;
   if(state==='pending') bindPending();
 }
 
-/* ---------- Interações ---------- */
 let clockT;
 function bindPending(){
   $('#copy').onclick = async ()=>{
@@ -196,14 +195,14 @@ function setState(next){
   render();
 }
 
-/* Consulta o status no servidor a cada 5s enquanto estiver pendente */
+
 let pollT;
 async function poll(){
   try {
     const r = await fetch(STATUS_URL, {headers:{'Accept':'application/json'}, cache:'no-store'});
     if(!r.ok) return;
     const j = await r.json();
-    setState(kindOf(j.status));
+    setState(j.state);
   } catch(e){ /* tenta de novo no próximo ciclo */ }
 }
 if(state==='pending' && typeof STATUS_URL !== 'undefined' && STATUS_URL){
@@ -220,7 +219,7 @@ function toast(msg){
 document.querySelectorAll('[data-home]').forEach(a=>a.setAttribute('href', HOME_URL));
 render();
 
-/* Só na prévia */
+
 if(window.NS_DEMO){
   const bar = document.createElement('div'); bar.className='demo-bar';
   bar.innerHTML = 'Prévia: <button id="dPaid">Simular pagamento</button><button id="dExp" style="background:#d9485f">Simular expiração</button>';

@@ -70,8 +70,6 @@
 
             const app = $('#app');
 
-            /* ---------- Recuperação do carrinho ---------- */
-
             let cart = {};
 
             try {
@@ -86,8 +84,6 @@
             } catch (error) {
                 cart = {};
             }
-
-            /* ---------- Ícones ---------- */
 
             const I = {
                 user: `
@@ -166,8 +162,6 @@
                 `
             };
 
-            /* ---------- Validação do formulário ---------- */
-
             const FIELDS = [
                 {
                     name: 'name',
@@ -209,8 +203,6 @@
                 return valid;
             }
 
-            /* ---------- Resumo do pedido ---------- */
-
             function calc() {
                 const lines = Object.keys(cart)
                     .filter(id => cart[id] > 0)
@@ -246,8 +238,6 @@
                     count: lines.reduce((sum, item) => sum + item.qty, 0)
                 };
             }
-
-            /* ---------- Etapas do checkout ---------- */
 
             function stepper() {
                 return `
@@ -294,7 +284,6 @@
                 `;
             }
 
-            /* ---------- Exibição do checkout ---------- */
 
             function viewCheckout() {
                 const totals = calc();
@@ -507,8 +496,6 @@
                 bindForm();
             }
 
-            /* ---------- Envio do formulário ---------- */
-
             function bindForm() {
 
                 FIELDS.forEach(field => {
@@ -641,8 +628,6 @@
                 }, 3000);
 
             }
-
-            /* ---------- Inicialização ---------- */
 
             viewCheckout();
 
