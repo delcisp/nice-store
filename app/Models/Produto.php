@@ -27,4 +27,9 @@ class Produto extends Model
     {
         return $this->belongsTo(Pedido::class, 'pedido_id');
     }
+    public function catalogoProduto(): BelongsTo
+{
+    return $this->belongsTo(CatalogoProduto::class,'produto_id');
+}
+
 }

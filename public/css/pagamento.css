@@ -1,0 +1,56 @@
+/* Complemento do checkout.css — carregue DEPOIS dele */
+
+.pg-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Status */
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px}
+.status .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.pending{background:#fff6e0;color:#a86b00}
+.status.pending .dot{animation:pulse 1.4s ease-in-out infinite}
+.status.paid{background:var(--green-soft);color:var(--green-dark)}
+.status.expired{background:#fdecef;color:var(--danger)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+
+/* Cartão do PIX */
+.pg-card{text-align:center;padding:32px 28px}
+.pg-card h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.pg-card .sub{color:var(--muted);font-size:14px;margin-top:6px}
+.qr-frame{position:relative;width:236px;height:236px;margin:24px auto 16px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.qr-frame svg{width:100%;height:100%;display:block}
+.qr-frame .corner{position:absolute;width:22px;height:22px;border:3px solid var(--green);border-radius:7px}
+.qr-frame .c1{top:-7px;left:-7px;border-right:0;border-bottom:0}
+.qr-frame .c2{top:-7px;right:-7px;border-left:0;border-bottom:0}
+.qr-frame .c3{bottom:-7px;left:-7px;border-right:0;border-top:0}
+.qr-frame .c4{bottom:-7px;right:-7px;border-left:0;border-top:0}
+.qr-fallback{font-size:13px;color:var(--muted);display:grid;place-items:center;height:100%;line-height:1.5}
+.pg-amount{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--green-dark);margin:18px 0 4px}
+.copy-label{text-align:left;font-size:13px;font-weight:600;margin:22px 0 8px}
+.copy-box.pg{margin-top:0}
+.copy-box.pg button.copied{background:var(--green)}
+.pg-card .btn{margin-top:18px}
+.polling{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:var(--muted);font-size:12px;font-weight:500}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid var(--green-soft);border-top-color:var(--green);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Estados finais */
+.result-ic{width:88px;height:88px;border-radius:50%;margin:4px auto 20px;display:grid;place-items:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.result-ic.paid{background:var(--green);box-shadow:0 14px 30px rgba(47,158,107,.35)}
+.result-ic.expired{background:#fdecef}
+@keyframes pop{from{transform:scale(0)}}
+.next{margin-top:22px;text-align:left;background:var(--green-softer);border-radius:18px;padding:16px 18px;font-size:13px;color:var(--muted);line-height:1.7}
+.next b{color:var(--ink)}
+a.btn{text-decoration:none}
+
+/* Resumo */
+.meta{display:grid;gap:10px;padding:14px 16px;background:var(--green-softer);border-radius:16px;margin-bottom:16px}
+.meta div{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:700;text-align:right;word-break:break-all}
+.summary .items{max-height:340px}
+
+.demo-bar{position:fixed;left:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:12px;display:flex;align-items:center;gap:10px}
+.demo-bar button{background:var(--green);color:#fff;font-weight:700;border-radius:10px;padding:7px 12px;font-size:12px}
+
+@media(max-width:560px){
+  .pg-card{padding:24px 18px}
+  .qr-frame{width:210px;height:210px}
+}

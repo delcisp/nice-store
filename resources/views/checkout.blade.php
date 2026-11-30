@@ -91,79 +91,79 @@
 
             const I = {
                 user: `
-                <svg class="ic" width="18" height="18" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
-                </svg>
-            `,
+                    <svg class="ic" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                `,
 
                 mail: `
-                <svg class="ic" width="18" height="18" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="14" rx="3"/>
-                    <path d="M3 7l9 6 9-6"/>
-                </svg>
-            `,
+                    <svg class="ic" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="3"/>
+                        <path d="M3 7l9 6 9-6"/>
+                    </svg>
+                `,
 
                 check: `
-                <svg width="14" height="14" viewBox="0 0 24 24"
-                    fill="none" stroke="#fff" stroke-width="3.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12l5 5L20 7"/>
-                </svg>
-            `,
+                    <svg width="14" height="14" viewBox="0 0 24 24"
+                        fill="none" stroke="#fff" stroke-width="3.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12l5 5L20 7"/>
+                    </svg>
+                `,
 
                 lock: `
-                <svg width="14" height="14" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2.4"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="11" width="16" height="10" rx="3"/>
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-                </svg>
-            `,
+                    <svg width="14" height="14" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="11" width="16" height="10" rx="3"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                `,
 
                 pix: `
-                <svg width="26" height="26" viewBox="0 0 24 24"
-                    fill="none" stroke="#2f9e6b" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2.8l4.2 4.2a3 3 0 0 0 2.1.9h.9"/>
-                    <path d="M12 21.2l4.2-4.2a3 3 0 0 1 2.1-.9h.9"/>
-                    <path d="M12 2.8L7.8 7a3 3 0 0 1-2.1.9h-.9"/>
-                    <path d="M12 21.2L7.8 17a3 3 0 0 0-2.1-.9h-.9"/>
-                    <path d="M2.8 12l2 2a1.6 1.6 0 0 0 1.1.5h1.3"/>
-                    <path d="M2.8 12l2-2a1.6 1.6 0 0 1 1.1-.5h1.3"/>
-                    <path d="M21.2 12l-2 2a1.6 1.6 0 0 1-1.1.5h-1.3"/>
-                    <path d="M21.2 12l-2-2a1.6 1.6 0 0 0-1.1-.5h-1.3"/>
-                </svg>
-            `,
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                        fill="none" stroke="#2f9e6b" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.8l4.2 4.2a3 3 0 0 0 2.1.9h.9"/>
+                        <path d="M12 21.2l4.2-4.2a3 3 0 0 1 2.1-.9h.9"/>
+                        <path d="M12 2.8L7.8 7a3 3 0 0 1-2.1.9h-.9"/>
+                        <path d="M12 21.2L7.8 17a3 3 0 0 0-2.1-.9h-.9"/>
+                        <path d="M2.8 12l2 2a1.6 1.6 0 0 0 1.1.5h1.3"/>
+                        <path d="M2.8 12l2-2a1.6 1.6 0 0 1 1.1-.5h1.3"/>
+                        <path d="M21.2 12l-2 2a1.6 1.6 0 0 1-1.1.5h-1.3"/>
+                        <path d="M21.2 12l-2-2a1.6 1.6 0 0 0-1.1-.5h-1.3"/>
+                    </svg>
+                `,
 
                 shield: `
-                <svg width="15" height="15" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
-                    <path d="M9 12l2 2 4-4"/>
-                </svg>
-            `,
+                    <svg width="15" height="15" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                `,
 
                 bolt: `
-                <svg width="15" height="15" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
-                </svg>
-            `,
+                    <svg width="15" height="15" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+                    </svg>
+                `,
 
                 leaf: `
-                <svg width="15" height="15" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/>
-                </svg>
-            `
+                    <svg width="15" height="15" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/>
+                    </svg>
+                `
             };
 
             /* ---------- Validação do formulário ---------- */
@@ -251,47 +251,47 @@
 
             function stepper() {
                 return `
-                <div class="steps">
-                    <div class="step done">
-                        <i>${I.check}</i>
-                        <span>Carrinho</span>
+                    <div class="steps">
+                        <div class="step done">
+                            <i>${I.check}</i>
+                            <span>Carrinho</span>
+                        </div>
+
+                        <div class="step-line done"></div>
+
+                        <div class="step now">
+                            <i>2</i>
+                            <span>Dados</span>
+                        </div>
+
+                        <div class="step-line"></div>
+
+                        <div class="step">
+                            <i>3</i>
+                            <span>Pagamento</span>
+                        </div>
                     </div>
-
-                    <div class="step-line done"></div>
-
-                    <div class="step now">
-                        <i>2</i>
-                        <span>Dados</span>
-                    </div>
-
-                    <div class="step-line"></div>
-
-                    <div class="step">
-                        <i>3</i>
-                        <span>Pagamento</span>
-                    </div>
-                </div>
-            `;
+                `;
             }
 
             /* ---------- Carrinho vazio ---------- */
 
             function viewEmpty() {
                 app.innerHTML = `
-                <div class="empty">
-                    <div class="big">🛒</div>
+                    <div class="empty">
+                        <div class="big">🛒</div>
 
-                    <h2>Seu carrinho está vazio</h2>
+                        <h2>Seu carrinho está vazio</h2>
 
-                    <p>
-                        Adicione alguns produtos antes de finalizar o pedido.
-                    </p>
+                        <p>
+                            Adicione alguns produtos antes de finalizar o pedido.
+                        </p>
 
-                    <a class="btn" href="${HOME_URL}">
-                        Voltar para a loja
-                    </a>
-                </div>
-            `;
+                        <a class="btn" href="${HOME_URL}">
+                            Voltar para a loja
+                        </a>
+                    </div>
+                `;
             }
 
             /* ---------- Exibição do checkout ---------- */
@@ -315,57 +315,128 @@
                 );
 
                 app.innerHTML = `
-                ${stepper()}
+                    ${stepper()}
 
-                <div class="page-title">
-                    <h1>Finalizar pedido</h1>
-                    <p>
-                        Estamos quase lá! Confira seus dados e o resumo do pedido.
-                    </p>
-                </div>
+                    <div class="page-title">
+                        <h1>Finalizar pedido</h1>
+                        <p>
+                            Estamos quase lá! Confira seus dados e o resumo do pedido.
+                        </p>
+                    </div>
 
-                <div class="layout">
+                    <div class="layout">
 
-                    <div>
+                        <div>
 
-                        <form
-                            id="form"
-                            class="card"
-                            action="${PEDIDO_URL}"
-                            method="POST"
-                            novalidate
-                        >
+                            <form
+                                id="form"
+                                class="card"
+                                action="${PEDIDO_URL}"
+                                method="POST"
+                                novalidate
+                            >
 
-                            <div class="card-head">
-                                <div class="num">1</div>
-                                <h2>Dados do cliente</h2>
-                            </div>
+                                <div class="card-head">
+                                    <div class="num">1</div>
+                                    <h2>Dados do cliente</h2>
+                                </div>
 
-                            <div class="fields">
+                                <div class="fields">
 
-                                ${FIELDS.map(field => `
-                                    <div class="field full" data-f="${field.name}">
+                                    ${FIELDS.map(field => `
+                                        <div class="field full" data-f="${field.name}">
 
-                                        <label for="${field.name}">
-                                            ${field.label}
-                                        </label>
+                                            <label for="${field.name}">
+                                                ${field.label}
+                                            </label>
 
-                                        <div class="input">
+                                            <div class="input">
 
-                                            <input
-                                                id="${field.name}"
-                                                name="${field.name}"
-                                                type="${field.type}"
-                                                placeholder="${field.placeholder}"
-                                                autocomplete="${field.autocomplete}"
-                                            >
+                                                <input
+                                                    id="${field.name}"
+                                                    name="${field.name}"
+                                                    type="${field.type}"
+                                                    placeholder="${field.placeholder}"
+                                                    autocomplete="${field.autocomplete}"
+                                                >
 
-                                            ${I[field.icon]}
+                                                ${I[field.icon]}
+
+                                            </div>
+
+                                            <div class="err">
+                                                ${field.message}
+                                            </div>
 
                                         </div>
+                                    `).join('')}
 
-                                        <div class="err">
-                                            ${field.message}
+                                </div>
+
+                            </form>
+
+                            <div class="card">
+
+                                <div class="card-head">
+                                    <div class="num">2</div>
+                                    <h2>Forma de pagamento</h2>
+                                </div>
+
+                                <div class="pay">
+
+                                    <div class="pay-ic">
+                                        ${I.pix}
+                                    </div>
+
+                                    <div class="pay-info">
+                                        <b>PIX <span>Selecionado</span></b>
+
+                                        <p>
+                                            Aprovação na hora. O QR Code será gerado
+                                            após a confirmação do pedido.
+                                        </p>
+                                    </div>
+
+                                    <div class="pay-check">
+                                        ${I.check}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <aside class="card summary">
+
+                            <h2>
+                                Resumo do pedido
+                                <a href="${HOME_URL}">Editar</a>
+                            </h2>
+
+                            <div class="items">
+
+                                ${totals.lines.map(item => `
+                                    <div class="item">
+
+                                        <div
+                                            class="thumb"
+                                            style="background:${item.bg}"
+                                        >
+                                            ${item.emoji}
+                                            <b>${item.qty}</b>
+                                        </div>
+
+                                        <div class="n">
+                                            ${item.name}
+
+                                            <small>
+                                                ${item.qty} × ${brl(item.price)}
+                                            </small>
+                                        </div>
+
+                                        <div class="p">
+                                            ${brl(item.price * item.qty)}
                                         </div>
 
                                     </div>
@@ -373,136 +444,65 @@
 
                             </div>
 
-                        </form>
+                            <div class="ship-bar">
 
-                        <div class="card">
-
-                            <div class="card-head">
-                                <div class="num">2</div>
-                                <h2>Forma de pagamento</h2>
-                            </div>
-
-                            <div class="pay">
-
-                                <div class="pay-ic">
-                                    ${I.pix}
-                                </div>
-
-                                <div class="pay-info">
-                                    <b>PIX <span>Selecionado</span></b>
-
-                                    <p>
-                                        Aprovação na hora. O QR Code será gerado
-                                        após a confirmação do pedido.
-                                    </p>
-                                </div>
-
-                                <div class="pay-check">
-                                    ${I.check}
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <aside class="card summary">
-
-                        <h2>
-                            Resumo do pedido
-                            <a href="${HOME_URL}">Editar</a>
-                        </h2>
-
-                        <div class="items">
-
-                            ${totals.lines.map(item => `
-                                <div class="item">
-
-                                    <div
-                                        class="thumb"
-                                        style="background:${item.bg}"
-                                    >
-                                        ${item.emoji}
-                                        <b>${item.qty}</b>
-                                    </div>
-
-                                    <div class="n">
-                                        ${item.name}
-
-                                        <small>
-                                            ${item.qty} × ${brl(item.price)}
-                                        </small>
-                                    </div>
-
-                                    <div class="p">
-                                        ${brl(item.price * item.qty)}
-                                    </div>
-
-                                </div>
-                            `).join('')}
-
-                        </div>
-
-                        <div class="ship-bar">
-
-                            ${missing > 0
+                                ${missing > 0
                         ? `Faltam <b>${brl(missing)}</b> para ganhar <b>frete grátis</b> 🚚`
                         : `<b>Parabéns!</b> Você ganhou frete grátis 🎉`
                     }
 
-                            <div class="track">
-                                <i style="width:${percentage}%"></i>
+                                <div class="track">
+                                    <i style="width:${percentage}%"></i>
+                                </div>
+
                             </div>
 
-                        </div>
+                            <div class="totals">
 
-                        <div class="totals">
+                                <div class="row">
+                                    <span>Subtotal</span>
+                                    <span>${brl(totals.subtotal)}</span>
+                                </div>
 
-                            <div class="row">
-                                <span>Subtotal</span>
-                                <span>${brl(totals.subtotal)}</span>
+                                <div class="row">
+                                    <span>Frete</span>
+                                    <span>
+                                        ${totals.shipping ? brl(totals.shipping) : 'Grátis'}
+                                    </span>
+                                </div>
+
+                                <div class="row total">
+                                    <span>Total</span>
+                                    <span>${brl(totals.total)}</span>
+                                </div>
+
                             </div>
 
-                            <div class="row">
-                                <span>Frete</span>
-                                <span>
-                                    ${totals.shipping ? brl(totals.shipping) : 'Grátis'}
-                                </span>
+                            <button
+                                class="btn"
+                                type="submit"
+                                form="form"
+                                id="confirm"
+                            >
+                                ${I.lock}
+                                Confirmar pedido e gerar PIX
+                            </button>
+
+                            <p class="legal">
+                                Ao confirmar, você concorda com a criação do pedido
+                                e a geração da cobrança PIX.
+                            </p>
+
+                            <div class="trust">
+                                <span>${I.shield} Compra segura</span>
+                                <span>${I.bolt} Pagamento instantâneo</span>
+                                <span>${I.leaf} Embalagem eco</span>
                             </div>
 
-                            <div class="row total">
-                                <span>Total</span>
-                                <span>${brl(totals.total)}</span>
-                            </div>
+                        </aside>
 
-                        </div>
-
-                        <button
-                            class="btn"
-                            type="submit"
-                            form="form"
-                            id="confirm"
-                        >
-                            ${I.lock}
-                            Confirmar pedido e gerar PIX
-                        </button>
-
-                        <p class="legal">
-                            Ao confirmar, você concorda com a criação do pedido
-                            e a geração da cobrança PIX.
-                        </p>
-
-                        <div class="trust">
-                            <span>${I.shield} Compra segura</span>
-                            <span>${I.bolt} Pagamento instantâneo</span>
-                            <span>${I.leaf} Embalagem eco</span>
-                        </div>
-
-                    </aside>
-
-                </div>
-            `;
+                    </div>
+                `;
 
                 bindForm();
             }
@@ -576,60 +576,54 @@
                     button.textContent = 'Processando pedido...';
 
                     try {
+    const response = await fetch(PEDIDO_URL, {
+        method: 'POST',
 
-                        const response = await fetch(PEDIDO_URL, {
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': CSRF_TOKEN
+        },
 
-                            method: 'POST',
+        body: JSON.stringify({
+            ...customer,
+            itens: items
+        })
+    });
 
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'application/json',
-                                'X-CSRF-TOKEN': CSRF_TOKEN
-                            },
+    const data = await response.json();
 
-                            body: JSON.stringify({
-                                ...customer,
-                                itens: items
-                            })
+    if (!response.ok) {
+        if (data.errors) {
+            const messages = Object.values(data.errors).flat();
+            throw new Error(messages.join('\n'));
+        }
 
-                        });
+        throw new Error(
+            data.message || 'Não foi possível processar seu pedido.'
+        );
+    }
 
-                        const data = await response.json();
+    if (!data.redirect_url) {
+        throw new Error(
+            'O servidor não retornou o endereço do pagamento.'
+        );
+    }
 
-                        if (!response.ok) {
+    // Redireciona para a página do pagamento
+    window.location.href = data.redirect_url;
 
-                            if (data.errors) {
-                                const messages = Object.values(data.errors).flat();
-                                throw new Error(messages.join('\n'));
-                            }
+} catch (error) {
 
-                            throw new Error(
-                                data.message || 'Não foi possível processar seu pedido.'
-                            );
-                        }
+    toast(error.message || 'Erro ao processar pedido.');
 
-                        sessionStorage.setItem('niceStore-pedido-id', data.pedido_id);
+    button.disabled = false;
+    button.innerHTML = `${I.lock} Confirmar pedido e gerar PIX`;
 
-                        button.disabled = true;
-                        button.textContent = `Pedido #${data.pedido_id} registrado!`;
-
-                        toast('Pedido criado! Agora vamos integrar o pagamento PIX.');
-
-                    } catch (error) {
-
-
-                        toast(error.message || 'Erro ao processar pedido.');
-
-                        button.disabled = false;
-                        button.innerHTML = `${I.lock} Confirmar pedido e gerar PIX`;
-
-                    }
-
+}
                 });
 
             }
-
-            /* ---------- Mensagens ---------- */
 
             let toastTimer;
 
