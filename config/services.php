@@ -30,5 +30,9 @@ return [
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
+    'juntos_sefaz' => [
+    'base_url' => env('JUNTOS_SEFAZ_BASE_URL'),
+    'token' => env('JUNTOS_SEFAZ_TOKEN'),
+],
 
 ];

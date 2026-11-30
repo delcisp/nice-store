@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('produtos', function (Blueprint $table) {
             $table->id();
-            
+            $table->foreignId('pedido_id')->constrained('pedidos')->cascadeOnDelete();
+            $table->unsignedBigInteger('produto_id');
+            $table->string('nome_produto');
+            $table->decimal('preco_produto', 10, 2);
+            $table->integer('quantidade_produto');
+            $table->decimal('total_produto', 10, 2);
             $table->timestamps();
         });
     }

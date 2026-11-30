@@ -12,15 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pedidos', function (Blueprint $table) {
-            $table->order_id();
-            $table->string("currency");
-            $table->string("amount");
-            $table->string("reference");
-            $table->string("method");
-            $table->string("type");
-            $table->string("status");
-            $table->boolean('simulated')->nullable()->default(false);
-            $table->string("pix_code");
+            $table->id();
+            $table->string("nome_cliente");
+            $table->string("email_cliente");
+            $table->decimal("subtotal", 10, 2);
+            $table->decimal("envio", 10, 2)->default(0);
+            $table->decimal("total", 10, 2);
+            $table->string("status")->default("pendente");
             $table->timestamps();
         });
     }
